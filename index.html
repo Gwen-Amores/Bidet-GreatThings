@@ -79,7 +79,7 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding: 50px 5%; /* Reduced side padding slightly to fit 5 images better */
+            padding: 50px 5%; 
             text-align: center;
         }
 
@@ -190,19 +190,18 @@
         }
         .flame.off { display: none; }
 
-        /* --- FIXED 5-IMAGE SYMMETRICAL GALLERY --- */
+        /* --- GALLERY --- */
         .gallery {
             display: grid;
-            /* FORCES EXACTLY 5 COLUMNS */
             grid-template-columns: repeat(5, 1fr); 
             gap: 15px;
             width: 100%;
-            max-width: 1400px; /* Prevents images from getting too wide on huge monitors */
+            max-width: 1400px;
         }
 
         .photo-slot {
             background: #eee;
-            height: 450px; /* Your ideal height */
+            height: 450px; 
             border-radius: 20px;
             background-size: cover;
             background-position: center;
@@ -210,13 +209,12 @@
             box-shadow: 0 5px 15px rgba(0,0,0,0.1);
         }
 
-        /* Responsive: Switches to 2 columns on mobile so images stay visible */
         @media (max-width: 1000px) {
             .gallery { grid-template-columns: repeat(2, 1fr); }
             .photo-slot { height: 350px; }
         }
 
-        /* LETTER MODAL */
+        /* --- LETTER MODAL - FIXED SCROLLING --- */
         #letter-overlay {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -236,12 +234,23 @@
             line-height: 1.6;
             position: relative;
             text-align: left;
-            max-height: 85vh;
-            overflow-y: auto;
+            max-height: 85vh; /* This enables the need for scrolling */
+            overflow-y: auto;  /* This brings back the scrollbar */
         }
 
         #actual-letter { text-align: justify; text-justify: inter-word; }
         .close-btn { margin-top: 20px; display: block; margin-left: auto; margin-right: auto; }
+
+        /* FINAL SECTION BACKGROUND */
+        #final-section {
+            background: linear-gradient(rgba(255, 250, 250, 0.7), rgba(255, 250, 250, 0.7)), url('25504.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        #final-section h1, #final-section p {
+            text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.9);
+        }
 
     </style>
 </head>
@@ -262,7 +271,6 @@
     </div>
 
     <div id="main-content">
-        
         <section id="hero">
             <h1>Happy Birthday, <span id="friendName"></span>! 🥳</h1>
             <p style="font-size: 1.5rem;">How long you've been horny, fuckable, and mesherep:</p>
@@ -280,12 +288,8 @@
                 <div class="plate"></div>
                 <div class="layer layer-bottom"></div>
                 <div class="layer layer-middle"></div>
-                <div class="layer layer-top">
-                    <div class="frosting"></div>
-                </div>
-                <div class="candle">
-                    <div class="flame" id="flame"></div>
-                </div>
+                <div class="layer layer-top"><div class="frosting"></div></div>
+                <div class="candle"><div class="flame" id="flame"></div></div>
             </div>
             <br><br>
             <button class="btn" onclick="blow()">😮‍💨 Blowjob the Candle</button>
@@ -313,7 +317,7 @@
                 <div class="photo-slot" style="background-image: url('Screenshot_20260417_003139_Messenger.png');"></div>
                 <div class="photo-slot" style="background-image: url('Messenger_creation_3060269067496788.jpg');"></div>
                 <div class="photo-slot" style="background-image: url('Screenshot_20260404_125149_Messenger.png');"></div>
-                 <div class="photo-slot" style="background-image: url('orca-image-566437505.jpeg');"></div>
+                <div class="photo-slot" style="background-image: url('orca-image-566437505.jpeg');"></div>
             </div>
         </section>
 
@@ -333,7 +337,7 @@
             <button class="btn" onclick="showLetter()">Click to open my letter</button>
         </section>
 
-        <section>
+        <section id="final-section">
             <h1>I Love You, Awesome Nerd! ❤️</h1>
             <p style="font-size: 1.5rem;">Happy Birthday, Allen Kalbo Kim Domingo-Salon. I hope you stay around for forever, hanggang sa ma-achieve natin lahat ng FANTASY natin sa buhay!</p>
         </section>
@@ -364,20 +368,11 @@
         function unlock() {
             const name = document.getElementById('nameInput').value;
             const bday = document.getElementById('dateInput').value;
-            
-            if(!name || !bday) {
-                alert("Please fill in both fields!");
-                return;
-            }
-
-            // Start playing the music
+            if(!name || !bday) { alert("Please fill in both fields!"); return; }
             document.getElementById('bdayMusic').play();
-
             document.getElementById('friendName').innerText = name;
             document.getElementById('displayLetterName').innerText = name;
-            
             document.getElementById('unlock-screen').style.transform = 'translateY(-100%)';
-            
             setTimeout(() => {
                 document.getElementById('unlock-screen').style.display = 'none';
                 document.getElementById('main-content').style.display = 'block';
@@ -390,10 +385,8 @@
                 const now = new Date();
                 const utcNow = now.getTime() + (now.getTimezoneOffset() * 60000);
                 const phtNow = new Date(utcNow + (3600000 * 8));
-
                 const birthDate = new Date(startDateInput + "T00:00:00");
                 const diff = phtNow - birthDate;
-
                 document.getElementById('days').innerText = Math.floor(diff / 86400000);
                 document.getElementById('hours').innerText = Math.floor((diff / 3600000) % 24);
                 document.getElementById('minutes').innerText = Math.floor((diff / 60000) % 60);
@@ -406,14 +399,8 @@
             alert("Wish Made! 🌟 Stay malibog! Hehe.");
         }
 
-        function showLetter() { 
-            document.getElementById('letter-overlay').style.display = 'flex'; 
-        }
-
-        function hideLetter() { 
-            document.getElementById('letter-overlay').style.display = 'none'; 
-        }
+        function showLetter() { document.getElementById('letter-overlay').style.display = 'flex'; }
+        function hideLetter() { document.getElementById('letter-overlay').style.display = 'none'; }
     </script>
-
 </body>
 </html>
